@@ -1,0 +1,44 @@
+[
+  {
+    "object_id": "000302",
+    "car_van_index": 1,
+    "drive": "2011_09_29_drive_0026",
+    "label_line": 2,
+    "aspect_deg": 49.909642650950275,
+    "geometric_loss_mm": 0.777000000000001,
+    "bias_deg": -3,
+    "score": "3.87",
+    "export_exact": 0.6993850865214533,
+    "export_biased": 0.7000749198119575,
+    "raw_exact": 0.6980909177008799,
+    "raw_biased": 0.6988306220864495
+  },
+  {
+    "object_id": "000335",
+    "car_van_index": 4,
+    "drive": "2011_09_26_drive_0064",
+    "label_line": 6,
+    "aspect_deg": 3.6640928400507597,
+    "geometric_loss_mm": 9.32780000000001,
+    "bias_deg": 1,
+    "score": "1.05",
+    "export_exact": 0.7015043676843205,
+    "export_biased": 0.6994206405374421,
+    "raw_exact": 0.7032111016086056,
+    "raw_biased": 0.7008633536450403
+  },
+  {
+    "object_id": "000335",
+    "car_van_index": 4,
+    "drive": "2011_09_26_drive_0064",
+    "label_line": 6,
+    "aspect_deg": 3.6640928400507597,
+    "geometric_loss_mm": 9.32780000000001,
+    "bias_deg": 2,
+    "score": "1.05",
+    "export_exact": 0.7015043676843205,
+    "export_biased": 0.6965287922732296,
+    "raw_exact": 0.7032111016086056,
+    "raw_biased": 0.6977858256663122
+  }
+]

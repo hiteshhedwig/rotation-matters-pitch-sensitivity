@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+validation_data/
+*.zip
+*.pth
+*.ckpt
+*.pt
+*.mp4
+*.part
+.env
+.env.*
+.venv/

@@ -1,0 +1,21 @@
+{
+  "images": 172,
+  "targets": 115,
+  "predictions": 243,
+  "paired_cars": 110,
+  "conditions": [
+    {
+      "supplied_pitch_deg": 0,
+      "ap40": 13.07508256035796,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.502148986446532,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 55,
+      "change_95pct_interval_pp": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

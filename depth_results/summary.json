@@ -1,0 +1,95 @@
+{
+  "count": 7874,
+  "true_pitch_deg": 3,
+  "threshold": 0.7,
+  "maximum_bracket_mm": 4.232808548110256e-05,
+  "bias_deg": {
+    "-3": {
+      "margin_cm_p05_p50_p95": [
+        23.122439753269223,
+        38.91844885790779,
+        57.08140460218274
+      ],
+      "paired_delta_cm_p05_p50_p95": [
+        -0.10448503839570936,
+        0.35023476427035183,
+        3.62307272577769
+      ],
+      "decrease_over_1cm": 37,
+      "increase_over_1cm": 1277
+    },
+    "-1": {
+      "margin_cm_p05_p50_p95": [
+        22.870978508957613,
+        38.78939386346312,
+        56.050808074087016
+      ],
+      "paired_delta_cm_p05_p50_p95": [
+        0.06748407685525122,
+        0.19444608823132592,
+        1.5916011626620366
+      ],
+      "decrease_over_1cm": 0,
+      "increase_over_1cm": 868
+    },
+    "0": {
+      "margin_cm_p05_p50_p95": [
+        22.648649943209584,
+        38.606113393125966,
+        54.55364630429208
+      ],
+      "paired_delta_cm_p05_p50_p95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "decrease_over_1cm": 0,
+      "increase_over_1cm": 0
+    },
+    "1": {
+      "margin_cm_p05_p50_p95": [
+        22.36747542124726,
+        38.24281954940313,
+        52.85151585434972
+      ],
+      "paired_delta_cm_p05_p50_p95": [
+        -1.7251726407673562,
+        -0.27541426484812837,
+        -0.1228353002711372
+      ],
+      "decrease_over_1cm": 1080,
+      "increase_over_1cm": 0
+    }
+  },
+  "exploratory_aspect": {
+    "all": {
+      "n": 7874,
+      "loss_over_1cm": 1080,
+      "median_change_cm": -0.27541426484812837,
+      "median_exact_cm": 38.606113393125966,
+      "median_relative_change_pct": -0.7130487033234147,
+      "control_median_change_cm": -0.6416296319021436,
+      "control_loss_over_1cm": 1953
+    },
+    "under_5": {
+      "n": 1454,
+      "loss_over_1cm": 1077,
+      "median_change_cm": -1.5178869428794846,
+      "median_exact_cm": 52.205034784399885,
+      "median_relative_change_pct": -3.0960997109159782,
+      "control_median_change_cm": -1.0769151171126867,
+      "control_loss_over_1cm": 888
+    },
+    "at_least_5": {
+      "n": 6420,
+      "loss_over_1cm": 3,
+      "median_change_cm": -0.24625696152527077,
+      "median_exact_cm": 35.65827956515453,
+      "median_relative_change_pct": -0.6670686174574223,
+      "control_median_change_cm": -0.5567249831538168,
+      "control_loss_over_1cm": 1065
+    }
+  },
+  "drives_with_10_per_group": 15,
+  "drives_larger_loss_under_5": 15
+}

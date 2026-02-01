@@ -1,0 +1,98 @@
+{
+  "images": 235,
+  "targets": 457,
+  "predictions": 521,
+  "paired_cars": 436,
+  "conditions": [
+    {
+      "supplied_pitch_deg": 0,
+      "ap40": 0.0,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.0,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 436
+    },
+    {
+      "supplied_pitch_deg": 1,
+      "ap40": 0.0,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.0,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 436
+    },
+    {
+      "supplied_pitch_deg": 2,
+      "ap40": 0.0,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.0,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 436
+    },
+    {
+      "supplied_pitch_deg": 2.5,
+      "ap40": 0.0,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.0,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 436
+    },
+    {
+      "supplied_pitch_deg": 2.75,
+      "ap40": 0.0,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.0,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 436
+    },
+    {
+      "supplied_pitch_deg": 3,
+      "ap40": 0.0,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.0,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 436
+    },
+    {
+      "supplied_pitch_deg": 3.25,
+      "ap40": 0.0,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.0,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 436
+    },
+    {
+      "supplied_pitch_deg": 3.5,
+      "ap40": 0.0,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.0,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 436
+    },
+    {
+      "supplied_pitch_deg": 4,
+      "ap40": 0.0,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.0,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 436
+    },
+    {
+      "supplied_pitch_deg": 5,
+      "ap40": 0.0,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.0,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 436
+    }
+  ]
+}

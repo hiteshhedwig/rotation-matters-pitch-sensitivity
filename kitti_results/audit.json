@@ -1,0 +1,55 @@
+{
+  "input_sha256": {
+    "kitti_frames.csv": "e4cb9376e591406675fab579d8aa8db46adbc2f3c943dd09ab80207afddfe6f4",
+    "data_object_calib.zip": "8f7777c2221d79fcb0303838d832311ad4d324c8b9d8243a8ec06952c72802bb",
+    "data_object_label_2.zip": "4efc76220d867e1c31bb980bbf8cbc02599f02a9cb4350effa98dbb04aaed880"
+  },
+  "validation_frames": 3769,
+  "validation_drives": 45,
+  "frames_with_cars": 3424,
+  "cars": 14385,
+  "moderate_cars": 7874,
+  "frames_with_moderate_cars": 3147,
+  "projectable_cars": 14316,
+  "projectable_moderate_cars": 7874,
+  "max_abs_warp_disagreement_px": 1.1641532182693481e-10,
+  "visible_untruncated_projection_count": 5475,
+  "visible_untruncated_2d_envelope_iou_p05_p50_p95": [
+    0.9622858736774745,
+    0.975389286924756,
+    0.9854032529783596
+  ],
+  "true_pitch_degrees": 3,
+  "bias_degrees": [
+    -3,
+    -2,
+    -1,
+    -0.5,
+    -0.25,
+    0,
+    0.25,
+    0.5,
+    1,
+    2
+  ],
+  "modes": [
+    "Physical transform",
+    "Eq. 4, source yaw",
+    "Eq. 4, projected target yaw",
+    "Eq. 4, length along local z (exploratory)"
+  ],
+  "metrics": [
+    "physical_error_cm",
+    "physical_iou",
+    "incremental_cm",
+    "incremental_iou"
+  ],
+  "max_abs_iou_disagreement_100_pairs": 4.4986236957811343e-13,
+  "moderate_exact_iou_lower_than_disabled": 7367,
+  "moderate_lowest_physical_iou_by_mode": [
+    0.9084954676780627,
+    0.872303326029985,
+    0.8723030913414257,
+    0.7832158076059862
+  ]
+}

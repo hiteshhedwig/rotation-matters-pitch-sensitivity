@@ -1,0 +1,49 @@
+{
+  "input_sha256": {
+    "monodle-main.zip": "f143bdc652d20a0d272bbdbf32a34a2d5fd8e6467f8b8b06dfbd8acf633201c7",
+    "checkpoint_epoch_140.pth": "cdee492be9b027ae77d73640db84c683fcae92c6920d91c144765b51266df4fe",
+    "kitti_frames.csv": "e4cb9376e591406675fab579d8aa8db46adbc2f3c943dd09ab80207afddfe6f4",
+    "data_object_label_2.zip": "4efc76220d867e1c31bb980bbf8cbc02599f02a9cb4350effa98dbb04aaed880",
+    "data_object_calib.zip": "8f7777c2221d79fcb0303838d832311ad4d324c8b9d8243a8ec06952c72802bb",
+    "detector_study.py": "528f15368dbbb36732e219f3a091b291c88b9a979b4ed4f6e07dc01026458b1d",
+    "monodle_inference.py": "f4f25cb4417f2d0019e5c14fd3e3d11f0fb76d909e305f3d4ee52409a7b56ac6",
+    "geometry.py": "130d5b8adcee61af2c028e5d84ce417381110b171b459246496cf4bd3a2ebf64",
+    "centered_iou.py": "3ff4aa4955d9d585dd88afff98f52399aef8721c8368344c3b20f52f54242a7e",
+    "kitti_audit.py": "e003db8b17667919e829cd3f03c4e7bbef8ab961040b0a1e7e2e4abd75f6042e",
+    "detection_eval.py": "8fd0570c356e119fb6e79e00d12e50bb04513a00bd13c7a886c452b3e96ab84a",
+    "validation_images.py": "61bc94ecf44b1ec288184c8a7bca8ae86218c107a520a9b347ab6f5ddeb31528",
+    "heldout.py": "0606c25722b7839bc06cdcfb59d7742f09b36ee39f5a98eb55bfb9399ab329a0",
+    "HELDOUT_PLAN.md": "6909bfc9c3f95e69f943614443cbb8ddd8d2b47aa90299c36d54072228ed581b"
+  },
+  "archive": "https://s3.eu-central-1.amazonaws.com/avg-kitti/data_object_image_2.zip",
+  "central_directory_sha256": "75a453b7eac8218cc03963f6ec63db901c00aad3514413c1dd5050bdcff260b0",
+  "monodle_revision": "e426aa65fdc7ceedcaab0d637acf3d3425d0736c",
+  "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "versions": {
+    "torch": "2.10.0",
+    "numpy": "2.2.6",
+    "opencv": "4.13.0",
+    "pillow": "12.3.0"
+  },
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "pitch_deg": 3,
+  "biases": [
+    -3,
+    -2,
+    -1,
+    -0.5,
+    -0.25,
+    0,
+    0.25,
+    0.5,
+    1,
+    2
+  ],
+  "crop": [
+    940,
+    282
+  ],
+  "score_threshold_before_uncertainty": 0.2,
+  "metric": "Moderate Car 3D AP40, IoU > 0.70"
+}

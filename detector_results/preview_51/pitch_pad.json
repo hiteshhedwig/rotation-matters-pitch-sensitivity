@@ -1,0 +1,98 @@
+{
+  "images": 51,
+  "targets": 133,
+  "predictions": 183,
+  "paired_cars": 130,
+  "conditions": [
+    {
+      "supplied_pitch_deg": 0,
+      "ap40": 5.025440190389062,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.5411935785607185,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 53
+    },
+    {
+      "supplied_pitch_deg": 1,
+      "ap40": 5.025440190389062,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.541097461434515,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 53
+    },
+    {
+      "supplied_pitch_deg": 2,
+      "ap40": 5.025440190389062,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.5408227239525994,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 53
+    },
+    {
+      "supplied_pitch_deg": 2.5,
+      "ap40": 5.025440190389062,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.5406184198196629,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 53
+    },
+    {
+      "supplied_pitch_deg": 2.75,
+      "ap40": 5.025440190389062,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.5404998991017318,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 53
+    },
+    {
+      "supplied_pitch_deg": 3,
+      "ap40": 5.025440190389062,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.5403872405707916,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 53
+    },
+    {
+      "supplied_pitch_deg": 3.25,
+      "ap40": 5.025440190389062,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.5402776023240237,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 53
+    },
+    {
+      "supplied_pitch_deg": 3.5,
+      "ap40": 5.025440190389062,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.5401580660325223,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 53
+    },
+    {
+      "supplied_pitch_deg": 4,
+      "ap40": 5.025440190389062,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.5398901156689072,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 53
+    },
+    {
+      "supplied_pitch_deg": 5,
+      "ap40": 5.025440190389062,
+      "change_pp": 0.0,
+      "paired_iou_median": 0.5392427801599542,
+      "lost_at_070": 0,
+      "gained_at_070": 0,
+      "below_050_both": 53
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Preserve the exact bytes used by the experiment manifests.
+*.csv -text whitespace=cr-at-eol
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.npz binary
+*.png binary
+*.pdf binary
