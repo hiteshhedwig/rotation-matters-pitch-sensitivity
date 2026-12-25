@@ -1,35 +1,56 @@
-# Camera pitch uncertainty in monocular 3D detection
+# How does 1° of pitch bias affect 3D detection?
 
-[Read the held-out research note](rotation_matters_heldout.pdf) · [Results and controls](HELDOUT_RESULTS.md) · [Why AP rose after losing a match](heldout_results/spread/THRESHOLD_CASE.md)
+![Five projected MonoDLE 3D boxes on KITTI frame 004708, with predicted depths from 10.7 to 43.9 metres.](docs/figures/street.png)
 
-How does a persistent error in the relative pitch supplied to the heading compensation in [Moon, Bae and Im, *Rotation Matters*](https://arxiv.org/html/2310.05366v1) affect box geometry and detector performance? I use a fixed +3° source-to-target coordinate rotation and vary only the angle supplied to the corner rotation. The study separates controlled geometry, a training pilot and held-out predictions.
+[**Two-page research note**](rotation_matters_heldout.pdf) · [Results](HELDOUT_RESULTS.md) · [Reproduce](HELDOUT_REPRODUCTION.md) · [Original paper](https://arxiv.org/abs/2310.05366)
 
-**On two held-out samples, a ±1° pitch bias changed AP40 by less than 0.08 percentage points.** At +1°, each sample lost one match at the 0.70 overlap threshold using MonoDLE’s two-decimal export. Neither crossing persisted when I kept the decoded 3D values at full precision.
+**A ±1° pitch bias changed 3D AP40 by less than 0.08 percentage points in both samples.** I tested the heading correction from *Rotation Matters* on 403 KITTI validation images. I simulated +3° of camera pitch, ran the monocular detector MonoDLE once per view, and varied only the pitch used to orient the box corners.
 
-![A KITTI car with projected 3D boxes and a plot showing how rounding changes whether its IoU crosses 0.70](heldout_results/spread/example.png)
+## How rounding flips a match
 
-In the 45-drive sample, losing the match shown above raised AP40 because the evaluator changed its final score cutoff. The [case study](heldout_results/spread/THRESHOLD_CASE.md) traces the calculation.
+![At +1° bias the same car scores 0.70086 IoU at full precision and 0.69942 after its box parameters are rounded. The cutoff is 0.70.](docs/figures/threshold.gif)
 
-## Experiments
+At +1°, rounding the predicted 3D box parameters to two decimals pushes this car below the 0.70 cutoff. Losing that match **raised** AP40 in the 45-drive sample because the evaluator changed its last score cutoff.
 
-| Experiment | Evidence | Result at +1° supplied pitch bias |
-|---|---|---|
-| [Fixed centers](KITTI_AUDIT.md) | 7,874 KITTI Moderate car annotations | Median corner displacement of 1.93 cm from the exact-pitch output |
-| [Imposed depth error](DEPTH_SENSITIVITY.md) | Same annotations, fixed center pixel | Median loss of 2.75 mm in depth tolerance at 0.70 IoU |
-| [Trained MonoDLE pilot](DETECTOR_PILOT.md) | 51 training-drive frames, 130 matched boxes at native scale on tilted images | Median paired IoU change of −0.00065 and zero threshold crossings |
-| [Held-out MonoDLE](HELDOUT_RESULTS.md) | 403 unique KITTI validation images in two overlapping samples | AP40 changed by −0.025 points on drive 0014 and +0.076 in the 45-drive sample. Each sample lost one fixed pair at 0.70 only after rounding. |
+[See the car and score calculation](heldout_results/spread/THRESHOLD_CASE.md) · [Still frame at +1°](docs/figures/threshold.png)
 
-The pilot misses the near-front and near-rear views where the controlled depth experiment showed its largest changes. The [follow-up](HELDOUT_RESULTS.md) tests those views on held-out images. It covers a subset of the 3,769 validation frames. The pilot uses the public MonoDLE release and a separate oriented 3D overlap implementation. It cannot establish a hardware calibration tolerance or reproduce the original paper's model training.
+## Which views are most sensitive?
 
-## Reproduction guide
+![Front and rear views lost more depth tolerance in the geometry test. The difference in detected-box overlap varied between the two samples.](heldout_results/comparison.png)
 
-1. The [original plan](RESEARCH_PLAN.md) defines the coordinate conventions and primary contrasts. Run `python3 geometry.py` for a synthetic example without KITTI.
-2. The [annotation audit](KITTI_AUDIT.md#reproduce) explains the validation split, frame mapping and two required KITTI ZIPs. The [depth protocol](DEPTH_SENSITIVITY.md#measurement-and-verification) adds the search for the 0.70 boundary.
-3. The [pilot instructions](DETECTOR_PILOT.md#reproduce) cover inference, cached analysis, report generation and numerical verification. Input hashes and software versions are in the [manifest](detector_results/preview_51/manifest.json). The project contains no model weights or source videos.
-4. The [held-out plan](HELDOUT_PLAN.md) records the samples, hypotheses and selection rules. [Reproduction instructions](HELDOUT_REPRODUCTION.md) cover the PNGs, fresh inference, verification and report. The [original pilot note](rotation_matters_research_note.pdf) remains available as a separate document.
+In the [geometry experiment](DEPTH_SENSITIVITY.md), **1,077 of 1,080** boxes that lost over 1 cm of depth tolerance were viewed within 5° of the car’s length axis. With real predictions, the effect on overlap was larger for those views on drive 0014 and smaller in the 45-drive sample.
+
+<details>
+<summary><strong>View the full AP40 sweep and sampling limits</strong></summary>
+
+![Changes in AP40 over ten pitch biases with rounded and full-precision box parameters.](heldout_results/ap_sweep.png)
+
+| Held-out sample | Frames | AP40 at exact pitch | Change at −1° | Change at +1° |
+|---|---:|---:|---:|---:|
+| Drive 0014 | 235 | 1.636 | 0.000 | −0.025 |
+| Across 45 drives | 172 | 7.150 | 0.000 | +0.076 |
+
+Changes are in percentage points. The samples share four frames. The 95% drive bootstrap interval for the multi-drive +1° change spans −0.464 to +0.184 points. Each sample lost one fixed match at +1° in the rounded export. Both crossings disappeared at full precision.
+
+The experiment uses a public checkpoint and a subset of KITTI. It cannot establish a physical mounting tolerance. [Full results and controls](HELDOUT_RESULTS.md)
+
+</details>
+
+<details>
+<summary><strong>Run the experiments and regenerate the figures</strong></summary>
+
+Start with `python3 geometry.py` for a synthetic example using NumPy and Matplotlib. The [research plan](RESEARCH_PLAN.md) defines the coordinate conventions.
+
+- [KITTI geometry audit](KITTI_AUDIT.md#reproduce) and [depth tolerance protocol](DEPTH_SENSITIVITY.md#measurement-and-verification)
+- [Training-drive pilot](DETECTOR_PILOT.md#reproduce), [manifest](detector_results/preview_51/manifest.json) and [pilot note](rotation_matters_research_note.pdf)
+- [Held-out plan](HELDOUT_PLAN.md), [reproduction guide](HELDOUT_REPRODUCTION.md) and [prediction manifest](heldout_results/predictions/manifest.json)
+
+After preparing the held-out inputs, run [`python3 readme_figures.py`](readme_figures.py) with Pycairo, Pillow and Lato installed. The opening frame shows five matched predictions at exact pitch. The animation recomputes overlap for one cached detection between the ten measured AP settings. Original images, checkpoint files and source archives are excluded.
+
+</details>
 
 ## Sources and attribution
 
-The study builds on [Moon, Bae and Im (2023)](https://arxiv.org/abs/2310.05366) and uses the public [MonoDLE implementation and checkpoint by Ma et al. (2021)](https://github.com/xinzhuma/monodle). The original training images, source archives and model weights are excluded.
+Based on [Moon, Bae and Im (2023)](https://arxiv.org/abs/2310.05366) and [MonoDLE by Ma et al. (2021)](https://github.com/xinzhuma/monodle).
 
-The [KITTI Vision Benchmark Suite](https://www.cvlibs.net/datasets/kitti/) is by Andreas Geiger, Philip Lenz, Christoph Stiller and Raquel Urtasun. KITTI-derived data and image adaptations in this repository, including cropped, rotated and annotated views in the figures and reports, are distributed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). See [KITTI Object](https://www.cvlibs.net/datasets/kitti/eval_object.php?obj_benchmark=3d) and [KITTI Raw](https://www.cvlibs.net/datasets/kitti/raw_data.php) for the source datasets.
+[KITTI Object](https://www.cvlibs.net/datasets/kitti/eval_object.php?obj_benchmark=3d) and [KITTI Raw](https://www.cvlibs.net/datasets/kitti/raw_data.php) are by Andreas Geiger, Philip Lenz, Christoph Stiller and Raquel Urtasun. KITTI-derived data and cropped, rotated or annotated images in this repository are distributed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
